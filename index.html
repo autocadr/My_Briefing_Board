@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>나의 브리핑 앱</title>
+<title>나의 브리핑</title>
 <meta name="theme-color" content="#0b1020">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -406,237 +406,44 @@ b.up{color:var(--up)}b.down{color:var(--down)}
 .ph::before{content:"";position:absolute;inset:0;background:var(--bg,var(--page));opacity:.9;z-index:-1}
 .ib{min-width:44px;height:44px;touch-action:manipulation}
 @media(max-width:700px){.ib{min-width:42px;height:42px}}
+
+/* ===== [6차] 국내 시장 상세·업종·랭킹 ===== */
+.mk{font-size:.92em}.mk h5{margin:14px 0 6px;font-size:.95em}.mk h5 small{font-weight:400;color:var(--sub)}
+.mkh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:2px 0 6px}.mkv{font-size:2em;font-weight:800;letter-spacing:-.02em;line-height:1.1}.mkc{font-size:1.05em;font-weight:700}.mkt{font-size:.8em;color:var(--sub);margin-left:auto}
+.mk .up,.mkv.up,.mkc.up{color:var(--up)}.mk .down,.mkv.down,.mkc.down{color:var(--down)}
+.mksum{margin:6px 0 10px;padding:8px 10px;border-radius:10px;background:var(--acc2);color:var(--ink);font-size:.88em;line-height:1.5}
+.mkgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}@media(max-width:620px){.mkgrid{grid-template-columns:1fr}}
+.mkimg img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mkt2{width:100%;border-collapse:collapse}.mkt2 th{width:26%;text-align:left;color:var(--sub);font-weight:500;padding:5px 6px;border-bottom:1px solid var(--line)}.mkt2 td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}.mkt2 small{display:block;color:var(--sub);font-size:.78em}
+.rng{display:block;position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--down),#bbb,var(--up));margin:6px 0 2px}.rng i{position:absolute;top:-4px;width:3px;height:14px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
+.mkt3{width:100%;border-collapse:collapse;font-size:.92em}.mkt3 th{padding:6px 7px;text-align:left;color:var(--sub);font-weight:600;font-size:.82em;border-bottom:2px solid var(--line);white-space:nowrap}.mkt3 td{padding:6px 7px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}.mkt3 td.r,.mkt3 th:last-child{text-align:right}.mkt3 tbody tr:hover{background:var(--acc2)}.mkt3 a{color:inherit;text-decoration:none;font-weight:600}.mkt3 a:hover{text-decoration:underline}.mkt3 small{color:var(--sub);margin-left:4px}.mkt3 .fg{width:18px;height:12px;object-fit:cover;border-radius:2px;vertical-align:-1px}
+.inv{display:grid;gap:5px}.ir{display:grid;grid-template-columns:3.2em 1fr 5.5em;align-items:center;gap:8px}.il{color:var(--sub);font-size:.88em}.ib{position:relative;height:14px;border-radius:7px;background:color-mix(in srgb,var(--line) 55%,transparent)}.ib::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--sub);opacity:.5}.ib i{position:absolute;top:0;bottom:0;border-radius:7px}.ib i.up{background:var(--up)}.ib i.down{background:var(--down)}.ir b{text-align:right;font-variant-numeric:tabular-nums}
+.brb{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}.brb i{display:block;height:100%}.brb i.up{background:var(--up)}.brb i.down{background:var(--down)}.brb i.fl{background:#b8bcc4}.brb.sm{height:9px;min-width:90px;display:flex}
+.brl{display:flex;gap:14px;margin-top:5px;font-size:.9em}.brl .fl{color:var(--sub)}.brl small{color:var(--sub)}.mkp{margin:10px 0 0;color:var(--sub);font-size:.88em}.mkp b{font-variant-numeric:tabular-nums}
+.mkd{margin-top:10px}.mkd summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:.9em}
+.mkt3 td small{display:block;margin:2px 0 0}
+.dref{margin:10px 0;padding:12px 14px;border:1px dashed var(--line);border-radius:14px}
+
+/* 칸 높이 2~3배 (상세 표 칸용) */
+.grid>.w.rs2{grid-row:span 2}.grid>.w.rs3{grid-row:span 3}
+@media(max-width:720px){.grid>.w.rs2,.grid>.w.rs3{grid-row:auto}}
 </style></head>
 <body><div id="app"></div>
 <script>
 /* ===== 설정: 이 부분만 바꾸면 내 보드가 됩니다 ===== */
-window.BOARD = {
- "id": "my",
- "title": "나의 브리핑 앱",
- "short": "브리핑 앱",
- "emoji": "☀️",
- "color": "#e3e8ef",
- "style": "neu",
- "layout": "cards",
- "subtitle": "열 때마다 각 출처에서 최신 자료를 새로 가져옵니다. 제목을 누르면 원래 사이트로 갑니다.",
- "tabs": [
-  {
-   "id": "news",
-   "name": "뉴스",
-   "emoji": "📰"
-  },
-  {
-   "id": "market",
-   "name": "시장",
-   "emoji": "📈"
-  },
-  {
-   "id": "ent",
-   "name": "엔터·문화",
-   "emoji": "🎬"
-  }
- ],
- "refreshMin": 15,
- "widgets": [
-  {
-   "type": "rss",
-   "title": "국내 뉴스",
-   "emoji": "🇰🇷",
-   "feeds": [
-    {
-     "name": "연합뉴스",
-     "url": "https://www.yna.co.kr/rss/news.xml",
-     "link": "https://www.yna.co.kr/news/index"
-    }
-   ],
-   "count": 8,
-   "brief": true,
-   "thumb": false,
-   "size": "l",
-   "source": "각 언론사 RSS",
-   "tab": "news"
-  },
-  {
-   "type": "rss",
-   "title": "AI 새소식",
-   "emoji": "🤖",
-   "feeds": [
-    {
-     "name": "AI타임스",
-     "url": "https://cdn.aitimes.com/rss/gn_rss_allArticle.xml",
-     "link": "https://www.aitimes.com/"
-    },
-    {
-     "name": "ZDNet Korea",
-     "url": "https://feeds.feedburner.com/zdkorea",
-     "link": "https://zdnet.co.kr/"
-    }
-   ],
-   "count": 7,
-   "thumb": true,
-   "size": "m",
-   "source": "각 매체 RSS",
-   "tab": "news"
-  },
-  {
-   "type": "quotes",
-   "title": "미국·세계 시장",
-   "emoji": "🇺🇸",
-   "height": 316,
-   "groups": [
-    {
-     "name": "관심 시세",
-     "symbols": [
-      [
-       "NASDAQ:NVDA",
-       "엔비디아"
-      ],
-      [
-       "NASDAQ:GOOGL",
-       "구글(알파벳)"
-      ],
-      [
-       "AMEX:EWY",
-       "한국 ETF(EWY)"
-      ],
-      [
-       "TVC:GOLD",
-       "금"
-      ]
-     ]
-    }
-   ],
-   "size": "l",
-   "source": "TradingView 무료 위젯 (지연 시세)",
-   "tab": "market"
-  },
-  {
-   "type": "tvx",
-   "title": "미국 종목 지표",
-   "emoji": "📊",
-   "kinds": [
-    "heat"
-   ],
-   "symbols": [
-    [
-     "NASDAQ:NVDA",
-     "NVDA"
-    ],
-    [
-     "NASDAQ:AAPL",
-     "AAPL"
-    ],
-    [
-     "NASDAQ:TSLA",
-     "TSLA"
-    ]
-   ],
-   "size": "xl",
-   "source": "TradingView 무료 위젯 (PER·시총·재무·기술적 분석)",
-   "tab": "market"
-  },
-  {
-   "type": "kino",
-   "title": "OTT 인기 순위 (키노 점수)",
-   "emoji": "🏆",
-   "count": 10,
-   "tabs": [
-    {
-     "name": "넷플릭스",
-     "slug": "netflix"
-    },
-    {
-     "name": "넷플릭스 공식 TOP10",
-     "url": "https://www.netflix.com/tudum/top10/south-korea",
-     "linkOnly": true
-    }
-   ],
-   "soft": true,
-   "size": "l",
-   "source": "키노라이츠 공개 순위 (실험적)",
-   "tab": "ent"
-  },
-  {
-   "type": "music",
-   "title": "음악 차트",
-   "emoji": "🎵",
-   "count": 10,
-   "tabs": [
-    {
-     "name": "멜론 TOP100",
-     "kind": "melon"
-    }
-   ],
-   "size": "l",
-   "source": "멜론(실험)·빌보드·애플뮤직 인기곡",
-   "tab": "ent"
-  },
-  {
-   "type": "books",
-   "title": "베스트셀러",
-   "emoji": "📚",
-   "count": 8,
-   "tabs": [
-    {
-     "name": "YES24",
-     "kind": "yes24"
-    }
-   ],
-   "size": "l",
-   "source": "교보문고·YES24 (실험적)",
-   "tab": "ent"
-  },
-  {
-   "type": "embed",
-   "title": "인기 공연·전시 랭킹",
-   "emoji": "🎭",
-   "height": 620,
-   "tabs": [
-    {
-     "name": "NOL 티켓 장르별 랭킹",
-     "url": "https://tickets.interpark.com/contents/ranking"
-    }
-   ],
-   "size": "l",
-   "source": "NOL 티켓",
-   "tab": "ent"
-  },
-  {
-   "type": "links",
-   "title": "엔터·문화 바로가기",
-   "emoji": "🔗",
-   "groups": [
-    {
-     "name": "미술관·박물관",
-     "items": [
-      {
-       "label": "국립현대미술관",
-       "url": "https://www.mmca.go.kr/",
-       "e": "🖼️"
-      },
-      {
-       "label": "국립중앙박물관",
-       "url": "https://www.museum.go.kr/",
-       "e": "🏺"
-      },
-      {
-       "label": "서울시립미술관",
-       "url": "https://sema.seoul.go.kr/",
-       "e": "🖼️"
-      },
-      {
-       "label": "리움미술관",
-       "url": "https://www.leeum.org/",
-       "e": "🖼️"
-      }
-     ]
-    }
-   ],
-   "size": "m",
-   "tab": "ent"
-  }
- ]
-};
+window.BOARD = {"id":"my","title":"나의 브리핑","short":"브리핑","emoji":"☀️","color":"#efe9dd","style":"earthy","layout":"bento","subtitle":"열 때마다 각 출처에서 최신 자료를 새로 가져옵니다. 제목을 누르면 원래 사이트로 갑니다.","tabs":[{"id":"home","name":"홈","emoji":"🏠"},{"id":"news","name":"뉴스","emoji":"📰"},{"id":"market","name":"시장","emoji":"📈"},{"id":"ent","name":"엔터·문화","emoji":"🎬"}],"refreshMin":15,"widgets":[
+{"type":"weather","hero":true,"title":"오늘 날씨","emoji":"🌤️","city":"서울 강북구","size":"xl","source":"Open-Meteo","tab":"home"},
+{"type":"rss","title":"국내 뉴스","emoji":"🇰🇷","feeds":[{"name":"연합뉴스","url":"https://www.yna.co.kr/rss/news.xml","link":"https://www.yna.co.kr/news/index"}],"count":8,"brief":true,"thumb":false,"size":"l","source":"각 언론사 RSS","tab":"news"},
+{"type":"rss","title":"AI 새소식","emoji":"🤖","feeds":[{"name":"AI타임스","url":"https://cdn.aitimes.com/rss/gn_rss_allArticle.xml","link":"https://www.aitimes.com/"}],"count":7,"thumb":true,"size":"m","source":"각 매체 RSS","tab":"news"},
+{"type":"charts","title":"국내 시장 (오늘)","emoji":"📈","items":[{"label":"코스피200","img":"https://ssl.pstatic.net/imgfinance/chart/sise/siseMainKPI200.png","link":"https://finance.naver.com/sise/sise_index.naver?code=KPI200"}],"size":"l","source":"네이버 금융 차트 이미지","tab":"market"},
+{"type":"charts","title":"내 관심 종목 (일봉)","emoji":"⭐","items":[{"label":"삼성전자 005930","img":"https://ssl.pstatic.net/imgfinance/chart/mobile/candle/day/005930_end.png","link":"https://finance.naver.com/item/main.naver?code=005930"}],"size":"l","source":"네이버 금융 차트 이미지","tab":"market"},
+{"type":"quotes","title":"미국·세계 시장","emoji":"🇺🇸","height":228,"groups":[{"name":"관심 시세","symbols":[["NASDAQ:NVDA","엔비디아"],["NASDAQ:GOOGL","구글(알파벳)"]]}],"size":"l","source":"TradingView 무료 위젯 (지연 시세)","tab":"market"},
+{"type":"kino","title":"OTT 인기 순위 (키노 점수)","emoji":"🏆","count":10,"tabs":[{"name":"넷플릭스 공식 TOP10","url":"https://www.netflix.com/tudum/top10/south-korea","linkOnly":true},{"name":"라프텔","url":"https://laftel.net/","linkOnly":true}],"soft":true,"size":"l","source":"키노라이츠 공개 순위 (실험적)","tab":"ent"},
+{"type":"books","title":"베스트셀러","emoji":"📚","count":8,"tabs":[{"name":"YES24","kind":"yes24"}],"size":"l","source":"YES24·교보문고·알라딘 (실험적)","tab":"ent"},
+{"type":"rss","title":"공연·전시 소식","emoji":"🎻","feeds":[{"name":"연합 문화","url":"https://www.yna.co.kr/rss/culture.xml","link":"https://www.yna.co.kr/culture/all"},{"name":"연합 연예","url":"https://www.yna.co.kr/rss/entertainment.xml","link":"https://www.yna.co.kr/entertainment/all"}],"keywords":["공연","전시","콘서트","뮤지컬","연극","미술","박물관","오페라","재즈","클래식"],"count":8,"thumb":true,"size":"m","source":"연합뉴스 RSS","tab":"ent"},
+{"type":"links","title":"엔터·문화 바로가기","emoji":"🔗","groups":[{"name":"행사 모음·예매","items":[{"label":"서울 문화행사","url":"https://culture.seoul.go.kr/","e":"📅"},{"label":"문화포털","url":"https://www.culture.go.kr/","e":"📅"},{"label":"NOL 티켓","url":"https://tickets.interpark.com/","e":"🎟️"},{"label":"예스24 티켓","url":"http://ticket.yes24.com/","e":"🎟️"}]}],"size":"m","tab":"ent"}
+]};
 </script>
 <script>/* ===== 나만의 브리핑 보드 엔진 (열 때마다 자동 업데이트) ===== */
 (function(){
@@ -673,7 +480,7 @@ var RSS=function(u){return 'https://api.rss2json.com/v1/api.json?rss_url='+encod
 function parseXml(t){var x=new DOMParser().parseFromString(t,'text/xml');var its=Array.prototype.slice.call(x.querySelectorAll('item,entry'));if(!its.length)throw new Error('RSS 아님');
   return {items:its.map(function(n){function g(q){var e=n.querySelector(q);return e?e.textContent:''}var l=n.querySelector('link');var link=l?(l.getAttribute('href')||l.textContent):'';var d=g('pubDate')||g('updated')||g('published')||'';var dt=d?new Date(d):null;
     return {title:g('title'),link:link.trim(),description:g('description')||g('summary'),pubDate:dt&&!isNaN(dt)?dt.toISOString().replace('T',' ').slice(0,19):''}})}}
-function rssGet(u){return get(RSS(u),'json',20).catch(function(e1){return get(u,'text',20).then(function(r){return {data:parseXml(r.data),t:r.t,cached:r.cached}})})}
+function rssGet(u){if(/^naver:/.test(u))return naverPress(u.slice(6));return get(RSS(u),'json',20).catch(function(e1){return get(u,'text',20).then(function(r){return {data:parseXml(r.data),t:r.t,cached:r.cached}})}).catch(function(e2){return jinaXml(u)})}
 var ESPN='https://site.api.espn.com/apis/site/v2/sports/';
 var ESPN2='https://site.api.espn.com/apis/v2/sports/';
 
@@ -963,6 +770,8 @@ W.books=function(w,body,done){
       jinaList('kyobo',u,function(d){var seen={},out=[];Array.prototype.slice.call(d.querySelectorAll('a[href*="/detail/S"]')).forEach(function(a){var h=a.href;if(seen[h])return;var li=a.closest('li');if(!li)return;var im=li.querySelector('img[src*="/pdt/"]');if(!im)return;seen[h]=1;var m=/([^·\n]{1,30})·([^·\n]{1,20})·(\d{4}\.\d{2}\.\d{2})/.exec(li.textContent);var pr=/([\d,]{4,8})\s*원/.exec(tx(li.querySelector('[class*="font-"]')||li));out.push({t:im.getAttribute('alt')||tx(a),img:im.getAttribute('src'),a:m?m[1].trim()+' · '+m[2].trim():'',link:h})});return out},30).then(function(r){show(r,'교보문고 온라인 일간 베스트',u)})['catch'](function(e){bad(e,'교보문고',u)})}
     else if(T.kind==='yes24'){var u2='https://www.yes24.com/Product/Category/BestSeller?categoryNumber=001&pageNumber=1&pageSize=24';
       jinaList('yes24',u2,function(d){var seen={},out=[];Array.prototype.slice.call(d.querySelectorAll('li[data-goods-no]')).forEach(function(li){var no=li.getAttribute('data-goods-no');if(seen[no])return;seen[no]=1;out.push({t:tx(li.querySelector('.gd_name')),a:tx(li.querySelector('.info_auth a'))||tx(li.querySelector('.info_auth')).replace(/\s*저.*$/,''),img:'https://image.yes24.com/goods/'+no+'/L',link:'https://www.yes24.com/product/goods/'+no,p:tx(li.querySelector('.yes_b'))})});return out.filter(function(x){return x.t})},30).then(function(r){show(r,'YES24 주간 베스트',u2)})['catch'](function(e){bad(e,'YES24',u2)})}
+    else if(T.kind==='aladin'){var u3='https://www.aladin.co.kr/shop/common/wbest.aspx?BestType=Bestseller&BranchType=1';
+      jinaMd('aladin',u3,parseAladin,30).then(function(a){show({data:a,t:Date.now()},'알라딘 베스트셀러',u3)}).catch(function(e){bad(e,'알라딘',u3)})}
     else{L.innerHTML='<div class="empty">'+esc(T.note||'바로가기로 연결합니다.')+'</div>'+linkRow(T.name,T.link);done({t:Date.now()})}
   }
   draw();
@@ -1160,6 +969,216 @@ W.kstock=function(w,body,done){
   function U(code,k){var b='https://finance.naver.com/item/';return k==='main'?b+'main.naver?code='+code:k==='chart'?'https://finance.naver.com/item/fchart.naver?code='+code:k==='coinfo'?b+'coinfo.naver?code='+code:k==='frgn'?b+'frgn.naver?code='+code:k==='news'?b+'news.naver?code='+code:b+'main.naver?code='+code}
   body.innerHTML=items.map(function(it){return '<div class="ks"><div class="kh"><img src="https://ssl.pstatic.net/imgfinance/chart/item/area/day/'+esc(it.code)+'.png" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div><b>'+esc(it.name)+'</b><small>'+esc(it.code)+'</small></div></div><div class="chips">'+idx.map(function(x){return '<a class="chip" target="_blank" rel="noopener" href="'+esc(U(it.code,x[1]))+'">'+x[0]+'</a>'}).join('')+'<a class="chip" target="_blank" rel="noopener" href="https://dart.fss.or.kr/dsab007/main.do?textCrpNm='+encodeURIComponent(it.name)+'">전자공시(DART)</a></div></div>'}).join('')+'<div class="s">PER·PBR·배당·시가총액 같은 숫자는 증권사 화면에서 가장 정확합니다. 종목은 ⚙ 설정 → 종목 입력에서 바꿀 수 있어요.</div>';
   done({t:Date.now()})};
+/* ===== [6차] 국내 시장 상세 · 업종/테마 · 세계랭킹 · 애플TV+ · 알라딘 · 네이버 언론사 · jina XML ===== */
+function kcls(s){s=String(s);return /^-/.test(s)?'down':/^\+/.test(s)?'up':''}
+function karr(s){s=String(s);return /^-/.test(s)?'▼':/^\+/.test(s)?'▲':'–'}
+function knum(s){return +String(s).replace(/[,+]/g,'')}
+
+/* --- 네이버 언론사 첫 화면(최신 기사)을 읽기 도우미로: RSS가 막힌 언론사용 (중앙·한국일보·MBC·KBS 등) --- */
+function parseNaverPress(t){
+  var seen={},o=[];
+  t.split('\n').forEach(function(l){
+    var m=/\]\((https:\/\/n\.news\.naver\.com\/article\/(?:newspaper\/)?(\d+)\/(\d+)[^)\s]*)\)\s*$/.exec(l);if(!m)return;
+    var id=m[2]+'/'+m[3];if(seen[id])return;
+    var th=/!\[Image[^\]]*\]\((https:\/\/mimgnews[^)\s]*)\)/.exec(l);
+    var s=l.replace(/\[[^\]]*\]\(https:\/\/n\.news\.naver\.com\/article\/comment\/[^)]*\)/g,'').replace(/!\[[^\]]*\]\([^)]*\)/g,'');
+    var q=/^\s*\*\s+\[(.*)\]\([^)]*\)\s*$/.exec(s);if(!q)return;
+    var ti=q[1].replace(/\*\*/g,'').replace(/_[A-Z]?\d+_\s*면/g,'').replace(/_\d{4}\.\d{2}\.\d{2}\._/g,'').replace(/\d+\s*(분|시간|일)\s*전\s*$/,'').replace(/\s+/g,' ').trim();
+    if(ti.length<6)return;seen[id]=1;
+    o.push({title:ti,link:m[1].split('?')[0].replace('/newspaper/','/'),pubDate:'',description:'',thumbnail:th?th[1]:''});
+  });
+  return o;
+}
+function naverPress(oid){
+  return jinaMd('np'+oid,'https://media.naver.com/press/'+oid,parseNaverPress,10).then(function(a){return {data:{items:a},t:Date.now()}});
+}
+/* --- RSS를 읽기 도우미(r.jina.ai)로 가져와 직접 해석 (rss2json 하루 한도·CORS 차단 대비) --- */
+function jinaXml(u){
+  var ck=KEY+':jx:'+u,c=LS.get(ck);
+  if(c&&Date.now()-c.t<10*60000&&!FORCE)return Promise.resolve({data:parseXml(c.x),t:c.t,cached:true});
+  var ctl=window.AbortController?new AbortController():null;var tm=setTimeout(function(){if(ctl)ctl.abort()},25000);
+  return fetch('https://r.jina.ai/'+u,{signal:ctl?ctl.signal:undefined,headers:{'X-Return-Format':'text'}}).then(function(r){clearTimeout(tm);if(!r.ok)throw new Error('HTTP '+r.status);return r.text()})
+   .then(function(x){var d=parseXml(x);if(!d||!d.items||!d.items.length)throw new Error('empty');LS.set(ck,{t:Date.now(),x:x.slice(0,150000)});return {data:d,t:Date.now()}})
+   .catch(function(e){clearTimeout(tm);if(c)return {data:parseXml(c.x),t:c.t,cached:true};throw e})}
+
+/* ===== 국내 시장 상세 (네이버 증권 · 읽기 도우미 경유, 실험) ===== */
+var KRIDX=[['코스피','KOSPI'],['코스닥','KOSDAQ'],['코스피200','KPI200']];
+function parseKrIdx(t){
+  var m=/\*\*([\d,]+\.\d+)\*\*\s+([+-]?[\d,.]+)\(([\d.]+)%\)/.exec(t);if(!m)return null;
+  var o={v:m[1],ch:m[2],pc:m[3],sg:/^-/.test(m[2])?'-':/^\+/.test(m[2])?'+':'',f:{},inv:[],prg:[],br:[],top:[],day:[]};
+  var tm=/(\d{4}\. \d+\. \d+\. \d+:\d+[^\n]*)/.exec(t);o.time=tm?tm[1].trim():'';
+  var sm=/\d{4}\. \d+\. \d+\. \d+:\d+[^\n]*\n+([^\n]+)\n+\*\*현재/.exec(t);o.sum=sm?sm[1].replace(/\[\d+ [^\]]*\]\([^)]*\)/g,'').trim():'';
+  var w52=/52주 최저\*\*([\d,.]+)\*\*52주 최고\*\*([\d,.]+)\*\*/.exec(t);if(w52){o.lo=w52[1];o.hi=w52[2]}
+  var re=/\*\s+\*\*(전일|시가|고가|저가|거래량|거래대금)\*\*([^\n]+)/g,q;while(q=re.exec(t))o.f[q[1]]=q[2].trim();
+  function sect(a,b){var i=t.indexOf(a);if(i<0)return '';var j=b?t.indexOf(b,i+a.length):-1;return t.slice(i,j<0?i+700:j)}
+  var si=sect('**투자자별**','**프로그램**'),sp=sect('**프로그램**','**등락종목**'),sb=sect('**등락종목**','종목 ');
+  re=/\*\s+(개인|외국인|기관)([+-]?[\d,]+)/g;while(q=re.exec(si))o.inv.push([q[1],q[2]]);
+  re=/\*\s+(차익|비차익|전체)([+-]?[\d,]+)/g;while(q=re.exec(sp))o.prg.push([q[1],q[2]]);
+  re=/\*\s+(상승|보합|하락) (\d+)(?: \((\d+)\))?/g;while(q=re.exec(sb))o.br.push([q[1],+q[2],q[3]||'']);
+  re=/종목 (.+?) (\d{6})\s[\s\S]*?현재가\s+([\d,]+)\s+([+-]?[\d,]+)\(([\d.]+)%\)\s+거래량・대금\s+([^\n]+)\s+([^\n]+)\s+시가총액\s+([^\n]+)/g;
+  while(q=re.exec(t))o.top.push({n:q[1],c:q[2],p:q[3],ch:q[4],pc:q[5],vol:q[6].trim(),amt:q[7].trim(),cap:q[8].trim()});
+  re=/\|\s*(\d\d\.\d\d)\s*\|\s*([\d,.]+)\s*\|\s*([\d,.]+)\s*\|\s*([+-][\d.]+%)\s*\|\s*([\d,.]+)\s*\|\s*([\d,.]+)\s*\|\s*([\d,.]+)\s*\|/g;
+  while(q=re.exec(t))o.day.push(q.slice(1));
+  return o;
+}
+function krIdxHtml(d,code){
+  var cl=d.sg==='-'?'down':d.sg==='+'?'up':'',h='';
+  var chart=code==='KPI200'?'https://ssl.pstatic.net/imgfinance/chart/sise/siseMainKPI200.png':'https://ssl.pstatic.net/imgfinance/chart/mobile/day/'+code+'_end.png';
+  h+='<div class="mkh"><div class="mkv '+cl+'">'+esc(d.v)+'</div><div class="mkc '+cl+'">'+karr(d.sg)+' '+esc(d.ch.replace(/^[+-]/,''))+' ('+esc(d.sg+d.pc)+'%)</div><div class="mkt">'+esc(d.time)+'</div></div>';
+  if(d.sum)h+='<p class="mksum">💬 '+esc(d.sum)+'</p>';
+  h+='<div class="mkgrid"><div class="mkimg"><a href="https://finance.naver.com/sise/sise_index.naver?code='+code+'" target="_blank" rel="noopener"><img referrerpolicy="no-referrer" loading="lazy" src="'+chart+'?v='+Date.now()+'" alt="지수 차트" onerror="this.parentNode.innerHTML=\'차트를 불러오지 못했습니다\'"></a></div>';
+  var keys=['전일','시가','고가','저가','거래량','거래대금'];
+  h+='<div class="tw"><table class="mkt2"><tbody>'+keys.filter(function(k){return d.f[k]}).map(function(k){return '<tr><th>'+k+'</th><td>'+esc(d.f[k])+'</td></tr>'}).join('');
+  if(d.lo&&d.hi){var pos=Math.max(0,Math.min(100,(knum(d.v)-knum(d.lo))/(knum(d.hi)-knum(d.lo))*100));h+='<tr><th>52주</th><td><span class="rng"><i style="left:'+pos.toFixed(0)+'%"></i></span><small>'+esc(d.lo)+' ~ '+esc(d.hi)+'</small></td></tr>'}
+  h+='</tbody></table></div></div>';
+  if(d.inv.length){var mx=Math.max.apply(null,d.inv.map(function(x){return Math.abs(knum(x[1]))}))||1;
+    h+='<h5>💰 투자자별 순매수 <small>(억원)</small></h5><div class="inv">'+d.inv.map(function(x){var n=knum(x[1]),w=Math.abs(n)/mx*50,c=kcls(x[1]);return '<div class="ir"><span class="il">'+x[0]+'</span><span class="ib"><i class="'+c+'" style="'+(n>=0?'left:50%':'right:50%')+';width:'+w.toFixed(1)+'%"></i></span><b class="'+c+'">'+esc(x[1])+'</b></div>'}).join('')+'</div>'}
+  if(d.br.length){var tot=d.br.reduce(function(s,x){return s+x[1]},0)||1,cm={'상승':'up','보합':'fl','하락':'down'};
+    h+='<h5>📊 등락 종목 수</h5><div class="brb">'+d.br.map(function(x){return '<i class="'+cm[x[0]]+'" style="width:'+(x[1]/tot*100).toFixed(1)+'%"></i>'}).join('')+'</div><div class="brl">'+d.br.map(function(x){return '<span class="'+cm[x[0]]+'">'+x[0]+' <b>'+x[1]+'</b>'+(x[2]?' <small>('+(x[0]==='상승'?'상한가 ':'하한가 ')+x[2]+')</small>':'')+'</span>'}).join('')+'</div>'}
+  if(d.prg.length)h+='<p class="mkp">🤖 프로그램 매매(억원): '+d.prg.map(function(x){return x[0]+' <b class="'+kcls(x[1])+'">'+esc(x[1])+'</b>'}).join(' · ')+'</p>';
+  if(d.top.length)h+='<h5>🏆 시가총액 상위 '+d.top.length+'종목</h5><div class="tw"><table class="mkt3"><thead><tr><th>#</th><th>종목</th><th>현재가</th><th>등락</th><th>거래대금</th><th>시총</th></tr></thead><tbody>'+d.top.map(function(s,i){var c=kcls(s.ch);return '<tr><td>'+(i+1)+'</td><td><a href="https://finance.naver.com/item/main.naver?code='+s.c+'" target="_blank" rel="noopener">'+esc(s.n)+'</a></td><td class="r">'+esc(s.p)+'</td><td class="r '+c+'">'+karr(s.ch)+' '+esc(s.pc)+'%</td><td class="r">'+esc(s.amt)+'</td><td class="r">'+esc(s.cap)+'</td></tr>'}).join('')+'</tbody></table></div>';
+  if(d.day.length)h+='<details class="mkd"><summary>📅 최근 '+d.day.length+'일 일별 시세</summary><div class="tw"><table class="mkt3"><thead><tr><th>날짜</th><th>종가</th><th>전일비</th><th>등락률</th><th>시가</th><th>고가</th><th>저가</th></tr></thead><tbody>'+d.day.map(function(r){var c=kcls(r[3]);return '<tr><td>'+r[0]+'</td><td class="r"><b>'+r[1]+'</b></td><td class="r '+c+'">'+karr(r[3])+' '+r[2]+'</td><td class="r '+c+'">'+r[3]+'</td><td class="r">'+r[4]+'</td><td class="r">'+r[5]+'</td><td class="r">'+r[6]+'</td></tr>'}).join('')+'</tbody></table></div></details>';
+  h+=linkRow('네이버 증권에서 더 보기','https://finance.naver.com/sise/');
+  return h;
+}
+W.krmkt=function(w,body,done){
+  var tab=0,idx=w.indices||KRIDX;
+  function draw(){
+    body.innerHTML=tabsHtml(idx.map(function(x){return {name:x[0]}}),tab)+'<div class="mk"><div class="sk"><i></i><i></i><i></i></div></div>';
+    bindTabs(body,function(i){tab=i;draw()});
+    var code=idx[tab][1],box=$('.mk',body);
+    jinaMd('kri'+code,'https://m.stock.naver.com/domestic/index/'+code+'/total',function(t){var d=parseKrIdx(t);return d?[d]:null},8).then(function(a){
+      var d=a[0];box.innerHTML=krIdxHtml(d,code);
+      if(tab===0&&!SUM['k'+w.title]){var fi=d.inv.filter(function(x){return x[0]==='외국인'})[0];SUM['k'+w.title]='📈 '+idx[0][0]+' '+esc(d.v)+' '+karr(d.sg)+d.sg+d.pc+'%'+(fi?' · 외국인 '+esc(fi[1])+'억':'');upBrief()}
+      done({t:Date.now()});
+    }).catch(function(e){box.innerHTML='<div class="empty">지금은 네이버 증권 자료를 읽어 오지 못했습니다(읽기 도우미가 가끔 막힙니다).</div>'+linkRow('네이버 증권 바로가기','https://finance.naver.com/sise/sise_index.naver?code='+code);done(null,e)});
+  }
+  draw();
+};
+
+/* ===== 업종·테마별 등락 (네이버 증권) ===== */
+function parseKrGroup(t){
+  var o=[],re=/\[\*\*(\d+)\*\*([^\]]*?) 상승 (\d+) 보합 (\d+) 하락 (\d+) ([+-]?[\d.]+)%\]\((https:[^)\s]+)\)/g,m,seen={};
+  while(m=re.exec(t)){if(seen[m[1]])continue;seen[m[1]]=1;o.push({n:m[2].trim(),u:+m[3],f:+m[4],d:+m[5],pc:m[6],l:m[7]})}
+  return o;
+}
+W.krgroup=function(w,body,done){
+  var tabs=w.tabs||[{name:'업종 상위',kind:'industry',dir:1},{name:'업종 하위',kind:'industry',dir:-1},{name:'테마 상위',kind:'theme',dir:1},{name:'테마 하위',kind:'theme',dir:-1}];
+  var tab=0,N=w.count||15;
+  function draw(){
+    var T=tabs[tab];body.innerHTML=tabsHtml(tabs,tab)+'<div class="mk"><div class="sk"><i></i><i></i><i></i></div></div>';bindTabs(body,function(i){tab=i;draw()});
+    var box=$('.mk',body),url='https://stock.naver.com/market/stock/kr/'+T.kind;
+    jinaMd('krg'+T.kind,url,parseKrGroup,8).then(function(a){
+      var L=T.dir<0?a.slice().reverse():a;L=L.slice(0,N);
+      box.innerHTML='<div class="tw"><table class="mkt3"><thead><tr><th>#</th><th>'+(T.kind==='theme'?'테마':'업종')+'</th><th>상승·보합·하락</th><th>등락률</th></tr></thead><tbody>'+L.map(function(x,i){var tot=(x.u+x.f+x.d)||1,c=kcls(x.pc);return '<tr><td>'+(i+1)+'</td><td><a href="'+esc(x.l)+'" target="_blank" rel="noopener">'+esc(x.n)+'</a></td><td><span class="brb sm"><i class="up" style="width:'+(x.u/tot*100).toFixed(0)+'%"></i><i class="fl" style="width:'+(x.f/tot*100).toFixed(0)+'%"></i><i class="down" style="width:'+(x.d/tot*100).toFixed(0)+'%"></i></span><small><b class="up">'+x.u+'</b> · '+x.f+' · <b class="down">'+x.d+'</b></small></td><td class="r '+c+'"><b>'+karr(x.pc)+' '+esc(x.pc.replace(/^[+-]/,''))+'%</b></td></tr>'}).join('')+'</tbody></table></div>'+linkRow('전체 '+(T.kind==='theme'?'테마':'업종')+' 보기 (네이버 증권)',url);
+      if(tab===0&&a[0]&&!SUM['g'+w.title]){SUM['g'+w.title]='🏭 오늘 강한 업종: '+esc(a[0].n)+' '+esc(a[0].pc)+'%';upBrief()}
+      done({t:Date.now()});
+    }).catch(function(e){box.innerHTML='<div class="empty">지금은 업종·테마 자료를 읽어 오지 못했습니다.</div>'+linkRow('네이버 증권 바로가기',url);done(null,e)});
+  }
+  draw();
+};
+
+/* ===== 종목별 세계랭킹 (ESPN · FIFA 공개 자료) ===== */
+function rankTable(rows,cols){
+  return '<div class="tw"><table class="mkt3"><thead><tr><th>#</th><th>변동</th><th>이름</th><th>'+(cols||'점수')+'</th></tr></thead><tbody>'+rows.map(function(r){
+    var mv=r.mv||0;return '<tr><td><b>'+esc(r.rk)+'</b></td><td class="'+(mv>0?'up':mv<0?'down':'')+'">'+(mv>0?'▲'+mv:mv<0?'▼'+(-mv):'–')+'</td><td>'+(r.flag?'<img class="fg" referrerpolicy="no-referrer" loading="lazy" src="'+esc(r.flag)+'" onerror="this.remove()"> ':'')+esc(r.name)+(r.sub?' <small>'+esc(r.sub)+'</small>':'')+'</td><td class="r">'+esc(r.pts)+'</td></tr>'}).join('')+'</tbody></table></div>'}
+var WR={
+  atp:function(){return get('https://site.api.espn.com/apis/site/v2/sports/tennis/atp/rankings','json',60).then(function(r){return (r.data.rankings[0].ranks||[]).slice(0,25).map(function(x){return {rk:x.current,mv:(x.previous||x.current)-x.current,name:x.athlete.displayName,sub:x.athlete.citizenshipCountry||'',flag:x.athlete.flag,pts:x.points}})})},
+  wta:function(){return get('https://site.api.espn.com/apis/site/v2/sports/tennis/wta/rankings','json',60).then(function(r){return (r.data.rankings[0].ranks||[]).slice(0,25).map(function(x){return {rk:x.current,mv:(x.previous||x.current)-x.current,name:x.athlete.displayName,sub:x.athlete.citizenshipCountry||'',flag:x.athlete.flag,pts:x.points}})})},
+  fifa1:function(){return get('https://api.fifa.com/api/v3/rankings?gender=1&count=25','json',120).then(function(r){return (r.data.Results||[]).slice(0,25).map(function(x){return {rk:x.Rank,mv:(x.PrevRank||x.Rank)-x.Rank,name:(x.TeamName&&x.TeamName[0]&&x.TeamName[0].Description)||x.IdCountry,sub:x.IdCountry,flag:'https://api.fifa.com/api/v3/picture/flags-sq-2/'+x.IdCountry,pts:Math.round(x.DecimalTotalPoints||x.TotalPoints)}})})},
+  fifa2:function(){return get('https://api.fifa.com/api/v3/rankings?gender=2&count=25','json',120).then(function(r){return (r.data.Results||[]).slice(0,25).map(function(x){return {rk:x.Rank,mv:(x.PrevRank||x.Rank)-x.Rank,name:(x.TeamName&&x.TeamName[0]&&x.TeamName[0].Description)||x.IdCountry,sub:x.IdCountry,flag:'https://api.fifa.com/api/v3/picture/flags-sq-2/'+x.IdCountry,pts:Math.round(x.DecimalTotalPoints||x.TotalPoints)}})})},
+  f1d:function(){return get('https://site.api.espn.com/apis/v2/sports/racing/f1/standings','json',60).then(function(r){var c=r.data.children[0].standings.entries;return c.slice(0,22).map(function(e,i){var st={};(e.stats||[]).forEach(function(s){st[s.name]=s.displayValue});return {rk:st.rank||i+1,mv:0,name:e.athlete?e.athlete.displayName:'',sub:'',pts:st.championshipPts||''}})})},
+  f1c:function(){return get('https://site.api.espn.com/apis/v2/sports/racing/f1/standings','json',60).then(function(r){var c=r.data.children[1].standings.entries;return c.slice(0,12).map(function(e,i){var st={};(e.stats||[]).forEach(function(s){st[s.name]=s.displayValue});return {rk:st.rank||i+1,mv:0,name:e.team?e.team.displayName:'',sub:'',pts:st.championshipPts||''}})})},
+  ufc:function(){return get('https://site.api.espn.com/apis/site/v2/sports/mma/ufc/rankings','json',120).then(function(r){var R=(r.data.rankings||[])[0];return ((R&&R.ranks)||[]).slice(0,16).map(function(x){var a=x.athlete||{};return {rk:x.current,mv:(x.previous||x.current)-x.current,name:a.displayName||'',sub:R.name||'',pts:x.points||x.record||''}})})}
+};
+var WRDEF=[
+  {name:'🎾 테니스 남자(ATP)',k:'atp',src:'ESPN',link:'https://www.atptour.com/en/rankings/singles',col:'점수'},
+  {name:'🎾 테니스 여자(WTA)',k:'wta',src:'ESPN',link:'https://www.wtatennis.com/rankings/singles',col:'점수'},
+  {name:'⚽ 축구 남자(FIFA)',k:'fifa1',src:'FIFA',link:'https://inside.fifa.com/fifa-world-ranking/men',col:'점수'},
+  {name:'⚽ 축구 여자(FIFA)',k:'fifa2',src:'FIFA',link:'https://inside.fifa.com/fifa-world-ranking/women',col:'점수'},
+  {name:'🏎️ F1 드라이버',k:'f1d',src:'ESPN',link:'https://www.formula1.com/en/results/2026/drivers',col:'포인트'},
+  {name:'🏎️ F1 팀',k:'f1c',src:'ESPN',link:'https://www.formula1.com/en/results/2026/team',col:'포인트'},
+  {name:'🥊 UFC(실험)',k:'ufc',src:'ESPN',link:'https://www.ufc.com/rankings',col:'기록'},
+  {id:'golf',name:'⛳ 골프(OWGR)',link:'https://www.owgr.com/current-world-ranking',note:'공개 자료 창구가 없어 공식 사이트로 연결합니다.'},
+  {id:'bwf',name:'🏸 배드민턴(BWF)',link:'https://bwfbadminton.com/rankings/',note:'BWF 순위는 외부에서 읽을 수 없는 형태라 공식 사이트로 연결합니다.'},
+  {name:'⚾ 야구(WBSC)',link:'https://www.wbsc.org/en/rankings',note:'공식 사이트로 연결합니다.'}
+];
+W.wrank=function(w,body,done){
+  var tabs=(w.tabs&&w.tabs.length?w.tabs.map(function(k){return WRDEF.filter(function(d){return d.k===k||d.id===k})[0]}).filter(Boolean):WRDEF),tab=0;
+  function draw(){
+    var T=tabs[tab];body.innerHTML=tabsHtml(tabs,tab)+'<div class="mk"><div class="sk"><i></i><i></i><i></i></div></div>';bindTabs(body,function(i){tab=i;draw()});
+    var box=$('.mk',body);
+    if(!T.k){box.innerHTML='<div class="empty">'+esc(T.note||'공식 사이트로 연결합니다.')+'</div>'+linkRow(T.name+' 공식 순위 바로가기',T.link);done({t:Date.now()});return}
+    WR[T.k]().then(function(rows){if(!rows.length)throw new Error('empty');box.innerHTML=rankTable(rows,T.col)+'<p class="s" style="margin-top:6px">출처: '+T.src+' 공개 자료 · 영문 표기</p>'+linkRow('공식 순위 바로가기',T.link);done({t:Date.now()})})
+     .catch(function(e){box.innerHTML='<div class="empty">지금은 이 순위를 불러오지 못했습니다.</div>'+linkRow('공식 순위 바로가기',T.link);done(null,e)});
+  }
+  draw();
+};
+
+/* ===== 애플TV+ 인기 순위 (tv.apple.com/kr 첫 화면 · 읽기 도우미 경유, 실험) ===== */
+function parseAppleTv(t){
+  var shelves=[],parts=t.split(/\n(?=## \[)/);
+  parts.forEach(function(p){
+    var h=/^## \[([^\]]+)\]/.exec(p);if(!h)return;var items=[],seen={};
+    var re=/\[!\[Image \d+\]\([^)]*\)\s*(?:(\d+)\s*)?!\[Image \d+:\s*([^\]]*?)\]\([^)]*\)\s*([^\]]*?)\]\((https:\/\/tv\.apple\.com\/kr\/(?:show|movie)\/[^)\s]+)\)/g,m;
+    while(m=re.exec(p)){var ti=m[2].trim(),sub='';var q=/^'(.+?)'\s*-\s*(.+)$/.exec(ti);if(q){ti=q[1];sub=q[2]}
+      var key=m[4].split('?')[0];if(seen[key])continue;seen[key]=1;items.push({rk:m[1]||'',t:ti,s:sub,g:(m[3]||'').trim(),l:m[4].split('?')[0]})}
+    if(items.length)shelves.push({name:h[1].trim(),items:items});
+  });
+  return shelves;
+}
+W.appletv=function(w,body,done){
+  var tab=0,shelves=null;
+  function draw(){
+    var tabsA=shelves.map(function(s){return {name:s.name.replace(/\s*Top 10/,' TOP10')}});
+    body.innerHTML=tabsHtml(tabsA,tab)+'<div class="lst">'+shelves[tab].items.slice(0,w.count||10).map(function(x,i){return '<a class="li bk" href="'+esc(x.l)+'" target="_blank" rel="noopener"><span class="rk">'+esc(x.rk||i+1)+'</span><span class="th cv ph">🍎</span><div class="tx"><span class="t">'+esc(x.t)+'</span><span class="s">'+esc(x.g)+(x.s?' · '+esc(x.s):'')+'</span></div></a>'}).join('')+linkRow('Apple TV+ 바로가기','https://tv.apple.com/kr')+'</div>';
+    bindTabs(body,function(i){tab=i;draw()});
+  }
+  body.innerHTML='<div class="lst"><div class="sk"><i></i><i></i><i></i></div></div>';
+  jinaMd('appletv','https://tv.apple.com/kr',function(t){var s=parseAppleTv(t);var pri=s.filter(function(x){return /Top 10/.test(x.name)});return (pri.length?pri.concat(s.filter(function(x){return !/Top 10/.test(x.name)}).slice(0,2)):s.slice(0,3))},30).then(function(a){shelves=a;draw();done({t:Date.now()})})
+   .catch(function(e){body.innerHTML='<div class="empty">지금은 애플TV+ 순위를 읽어 오지 못했습니다(실험 칸).</div>'+linkRow('Apple TV+ 바로가기','https://tv.apple.com/kr');done(null,e)});
+};
+
+/* ===== 알라딘 베스트셀러 파서 (W.books 의 aladin 탭에서 사용) ===== */
+function parseAladin(t){
+  var parts=t.split(/\s(\d{1,3})\.\s-\s\[x\]/),o=[];
+  for(var i=1;i<parts.length;i+=2){
+    var c=parts[i+1]||'';var id=/ItemId=(\d+)/.exec(c);if(!id)continue;
+    var img=/(https:\/\/image\.aladin\.co\.kr\/product\/[^)\s]*\/cover[^)\s]+)/.exec(c);
+    var ti=/\*\s*\[(?:국내|외국)?도서\]\[([^\]]+)\]\(/.exec(c)||/\[([^\]!][^\]]{2,})\]\(https:\/\/www\.aladin\.co\.kr\/shop\/wproduct\.aspx\?ItemId=\d+\)/.exec(c);
+    if(!ti)continue;
+    var au=/\[([^\]]+)\]\([^)]*AuthorSearch[^)]*\)\s*\(지은이\)/.exec(c);
+    var pr=/_([\d,]+)원_/.exec(c)||/([\d,]{4,8})\s*원/.exec(c);
+    o.push({t:ti[1].trim(),a:au?au[1]:'',img:img?img[1]:'',link:'https://www.aladin.co.kr/shop/wproduct.aspx?ItemId='+id[1],p:pr?pr[1]:''});
+    if(o.length>=12)break;
+  }
+  return o;
+}
+
+/* ===== 국내 프로 리그 순위·경기 (KBO·K리그·KBL·V-리그 · 네이버 스포츠 · 읽기 도우미 경유, 실험) ===== */
+W.krleague=function(w,body,done){
+  var ks=w.leagues||['kbo','k1','k2','kbl','kovom','kovow'],tab=0;
+  function draw(){
+    var k=ks[tab],L=KRLG[k];body.innerHTML=tabsHtml(ks.map(function(x){return {name:KRLG[x].ic+' '+KRLG[x].n}}),tab)+'<div class="mk"><div class="sk"><i></i><i></i><i></i></div></div>';bindTabs(body,function(i){tab=i;draw()});
+    var box=$('.mk',body),now=new Date(),u='https://m.sports.naver.com/'+L.rec;
+    function schP(off){var d=new Date(now.getFullYear(),now.getMonth()+off,15);return jinaMd('sch_'+k+'_'+krMonthKey(d),'https://m.sports.naver.com/'+L.sch+'&date='+krMonthKey(d),function(x){return krSched(x,d.getFullYear())},30)['catch'](function(){return []})}
+    var soccer=(k==='k1'||k==='k2'),vb=(k==='kovom'||k==='kovow');
+    Promise.all([jinaMd('rec_'+k,u,krRank,30)['catch'](function(){return null}),schP(0),schP(-1),schP(1)]).then(function(rs){
+      var rows=rs[0],gm=rs[1].concat(rs[2],rs[3]).sort(function(a,b){return a.ts-b.ts});
+      if(!rows&&!gm.length)throw new Error('empty');
+      var h='';
+      if(rows){h+='<h5>🏆 순위</h5><div class="tw"><table class="mkt3"><thead><tr><th>#</th><th>팀</th><th>경기</th><th>승</th>'+(k==='kbo'||soccer?'<th>무</th>':'')+'<th>패</th><th>'+(soccer||vb?'승점':'승률')+'</th>'+(k==='kbo'||k==='kbl'?'<th>게임차</th>':soccer?'<th>득실</th>':'')+'<th>최근</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td><b>'+r.r+'</b></td><td><img class="fg" referrerpolicy="no-referrer" loading="lazy" src="'+esc(r.logo)+'" onerror="this.remove()"> <b>'+esc(r.name)+'</b></td><td>'+esc(r.gp)+'</td><td>'+esc(r.w)+'</td>'+(k==='kbo'||soccer?'<td>'+esc(r.d)+'</td>':'')+'<td>'+esc(r.l)+'</td><td><b>'+esc(soccer||vb?r.pts:r.pct)+'</b></td>'+(k==='kbo'||k==='kbl'?'<td>'+esc(r.gb)+'</td>':soccer?'<td>'+esc(r.gd)+'</td>':'')+'<td>'+esc(r.form||r.st||'')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+      var past=gm.filter(function(g){return g.done}).slice(-6).reverse(),next=gm.filter(function(g){return !g.done&&g.ts>=Date.now()-3*36e5}).slice(0,6);
+      function row(g){var d=new Date(g.ts);var sc=g.done?'<b>'+g.sa+' : '+g.sb+'</b>':'<span class="s">'+ktime(d)+'</span>';return '<tr><td>'+kdate(d)+'</td><td class="r">'+esc(g.a.name)+'</td><td style="text-align:center">'+sc+'</td><td>'+esc(g.b.name)+'</td></tr>'}
+      if(past.length)h+='<h5>✅ 최근 결과</h5><div class="tw"><table class="mkt3"><tbody>'+past.map(row).join('')+'</tbody></table></div>';
+      if(next.length)h+='<h5>📅 다음 경기</h5><div class="tw"><table class="mkt3"><tbody>'+next.map(row).join('')+'</tbody></table></div>';
+      if(!past.length&&!next.length)h+='<div class="empty">가까운 경기 정보가 없습니다(시즌 휴식기일 수 있어요).</div>';
+      h+='<p class="s" style="margin-top:8px">출처: 네이버 스포츠 · 읽기 도우미 경유(실험) · <a href="'+u+'" target="_blank" rel="noopener">원문 보기</a></p>';
+      box.innerHTML=h;done({t:Date.now()});
+    }).catch(function(e){box.innerHTML='<div class="empty">지금은 '+esc(L.n)+' 자료를 읽어 오지 못했습니다(읽기 도우미가 가끔 막힙니다).</div>'+linkRow('네이버 스포츠에서 보기',u);done(null,e)});
+  }
+  draw();
+};
 /* ===== 포털 셸 v2 : 상단 탭 + 벤토 그리드 + 디자인 스타일·레이아웃 (실시간 적용) ===== */
 var STYLES=[
  {id:'glass',name:'글래스모피즘',emoji:'🪟',desc:'반투명 유리 카드',dark:1},
@@ -1244,7 +1263,7 @@ function loadPane(tid,force){
  FORCE=!!force;grid.innerHTML='';progress(0,total||1);
  if(!total){grid.innerHTML='<div class="empty" style="grid-column:1/-1;text-align:center;padding:40px 0">이 탭에는 보여 줄 칸이 없습니다. ⚙ 설정에서 칸을 켜 보세요.</div>';progress(1,1)}
  list.forEach(function(x){
-  var w=x.w;var el=document.createElement('section');el.className='w sz-'+wsize(w)+' t-'+w.type+(w.hero?' hero':'');el.dataset.i=x.i;
+  var w=x.w;var el=document.createElement('section');el.className='w sz-'+wsize(w)+' t-'+w.type+(w.hero?' hero':'')+(w.rows>1?' rs'+Math.min(3,w.rows):'');el.dataset.i=x.i;
   el.innerHTML='<div class="wh"><span class="ic">'+(w.emoji||'')+'</span><h2>'+esc(w.title)+'</h2><span class="st"><i class="spin"></i></span><button type="button" class="xb" title="크게 펼쳐보기" aria-label="크게 펼쳐보기">⤢</button></div><div class="wb"><div class="sk"><i></i><i></i><i></i></div></div><button type="button" class="xm">＋ 펼쳐보기</button>'+(w.source?'<div class="wf">출처: '+w.source+'</div>':'');
   grid.appendChild(el);var wb=$('.wb',el),st=$('.st',el);var fired=false;wireX(el,wb);
   function fin(r,e){
